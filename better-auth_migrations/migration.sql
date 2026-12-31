@@ -1,6 +1,87 @@
 
 -- =====================================================
--- 1. ORGANISATION ADMINISTRATIVE
+-- 1. Authentication Tables
+-- =====================================================
+
+-- les modifications que je dois faire sur la base de données sont les suivantes :
+-- ALTER TABLE "user"
+-- ADD COLUMN "twoFactorEnabled" boolean NOT NULL DEFAULT false;
+
+--CREATE TABLE IF NOT EXISTS "twoFactor" (
+    -- id uuid PRIMARY KEY,
+
+    --"userId" text NOT NULL
+        -- REFERENCES "user"(id) ON DELETE CASCADE,
+
+    -- secret text NOT NULL,
+
+    -- "backupCodes" text NOT NULL,
+
+    -- verified boolean NOT NULL DEFAULT true,
+
+    -- "failedVerificationCount" integer NOT NULL DEFAULT 0,
+
+    -- "lockedUntil" timestamptz
+-- );
+
+-- CREATE TABLE audit_log (
+    -- id uuid PRIMARY KEY,
+
+    -- user_id text REFERENCES "user"(id)
+    --     ON DELETE SET NULL,
+
+    -- event_type varchar NOT NULL,
+
+    -- entity_type varchar,
+
+    -- entity_id text,
+
+    -- description text,
+
+    --ip_address varchar,
+
+    --user_agent text,
+
+    --status varchar NOT NULL,
+
+    -- metadata jsonb,
+
+    -- created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
+-- );
+
+--CREATE TABLE IF NOT EXISTS "profile" (
+    --"userId" uuid PRIMARY KEY
+        --REFERENCES "user"(id) ON DELETE CASCADE,
+
+    --"accountType" text NOT NULL,
+
+    --"unitId" uuid
+    --    REFERENCES "unit"(id) ON DELETE SET NULL
+--);
+
+-- CREATE TABLE IF NOT EXISTS "invitation" (
+    -- "id" uuid PRIMARY KEY,
+
+    -- "email" text NOT NULL,
+
+    -- "accountType" text NOT NULL,
+
+    -- "unitId" uuid
+    --    REFERENCES "unit"(id) ON DELETE SET NULL,
+
+    -- "image" text,
+
+    --"tokenHash" text NOT NULL,
+
+    --"expiresAt" timestamptz NOT NULL,
+
+    --"acceptedAt" timestamptz,
+
+    --"createdBy" text NOT NULL
+        --REFERENCES "user"(id) ON DELETE CASCADE,
+
+    --"createdAt" timestamptz NOT NULL DEFAULT now()
+--);
 -- =====================================================
 
 CREATE TABLE daira (
@@ -33,8 +114,6 @@ CREATE TABLE "user" (
     email text NOT NULL UNIQUE,
     emailVerified boolean NOT NULL DEFAULT false,
     image text,
-    account_type varchar NOT NULL,
-    unit_id uuid REFERENCES unit(id),
     createdAt timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updatedAt timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
